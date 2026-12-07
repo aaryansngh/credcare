@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CredCare — healthcare staffing workspace</title>
+    <meta
+      name="description"
+      content="CredCare staffing workspace prototype. Hospital, professional and patient views of verified healthcare staffing."
+    />
+    <meta name="theme-color" content="#f7f4ee" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar__top">
+          <span class="brand__mark" aria-hidden="true">C</span>
+          <span class="brand__name">CredCare</span>
+        </div>
+
+        <p class="side-label">Views</p>
+        <nav class="sidenav" id="roleNav" aria-label="Views">
+          <button type="button" class="sidenav__item" data-role="hospital">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 13V5.5A1.5 1.5 0 0 1 4.5 4h4A1.5 1.5 0 0 1 10 5.5V13" />
+              <path d="M10 8h1.5A1.5 1.5 0 0 1 13 9.5V13M2 13h12M5.5 7h1.5M5.5 10h1.5" />
+            </svg>
+            Hospital
+            <span class="sidenav__count" data-count="hospital"></span>
+          </button>
+          <button type="button" class="sidenav__item" data-role="professional">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 2.5v3.6a3 3 0 0 0 6 0V2.5" />
+              <path d="M7 9.1v1.4a3 3 0 0 0 3 3h.8" />
+              <circle cx="11.6" cy="12.2" r="1.5" />
+            </svg>
+            Professional
+            <span class="sidenav__count" data-count="professional"></span>
+          </button>
+          <button type="button" class="sidenav__item" data-role="patient">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="5.6" r="2.4" />
+              <path d="M3.6 13.4c.6-2.2 2.3-3.4 4.4-3.4s3.8 1.2 4.4 3.4" />
+            </svg>
+            Patient
+            <span class="sidenav__count" data-count="patient"></span>
+          </button>
+        </nav>
+
+        <p class="side-label">Workspace</p>
+        <div class="side-workspace">
+          <span class="side-workspace__name">Sunrise Multispecialty</span>
+          <span class="side-workspace__meta">Gurugram · 42 beds</span>
+        </div>
+
+        <div class="sidebar__foot">
+          <p class="side-note">Prototype with example data. Nothing here is live.</p>
+          <button type="button" class="link-btn" data-action="reset">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M13 8a5 5 0 1 1-1.6-3.7" />
+              <path d="M13 3.2v3h-3" />
+            </svg>
+            Reset demo
+          </button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar__left">
+            <span class="crumb" id="viewCrumb">Hospital</span>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <span class="crumb crumb--muted">Sunrise Multispecialty</span>
+          </div>
+          <div class="topbar__right">
+            <span class="status"><span class="status__dot" aria-hidden="true"></span>Verified network</span>
+            <span class="avatar" id="topAvatar" aria-hidden="true">AS</span>
+          </div>
+        </header>
+
+        <main class="content" id="content">
+          <section class="view" id="hospitalView" data-view="hospital" aria-label="Hospital view"></section>
+          <section class="view" id="professionalView" data-view="professional" aria-label="Professional view" hidden></section>
+          <section class="view" id="patientView" data-view="patient" aria-label="Patient view" hidden></section>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="dialog" id="reqDialog" aria-labelledby="reqDialogTitle">
+      <form method="dialog" id="reqForm">
+        <div class="dialog__head">
+          <h2 id="reqDialogTitle">New staffing requirement</h2>
+          <p>Short, verifiable fields only. Matching runs on specialty and availability.</p>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Title</span>
+          <input class="field__input" name="title" value="ICU night cover" required maxlength="60" />
+        </label>
+
+        <div class="field-row field-row--two">
+          <label class="field">
+            <span class="field__label">Specialty</span>
+            <select class="field__input" name="specialty">
+              <option>Critical care</option>
+              <option>Pulmonology</option>
+              <option>Diagnostics</option>
+              <option>General medicine</option>
+              <option>Surgical</option>
+              <option>Paediatrics</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Hiring model</span>
+            <select class="field__input" name="model">
+              <option>Scheduled</option>
+              <option>Temporary</option>
+              <option>Permanent</option>
+              <option>Emergency</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Shift</span>
+            <input class="field__input" name="when" value="Tonight, 20:00" required maxlength="40" />
+          </label>
+          <label class="field">
+            <span class="field__label">Hours</span>
+            <input class="field__input" name="hours" type="number" value="12" min="1" max="24" />
+          </label>
+          <label class="field">
+            <span class="field__label">Vacancies</span>
+            <input class="field__input" name="vacancies" type="number" value="1" min="1" max="9" />
+          </label>
+        </div>
+
+        <div class="dialog__actions">
+          <button type="button" class="btn btn--ghost" data-action="close-dialog">Cancel</button>
+          <button type="submit" class="btn btn--primary">Create requirement</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
